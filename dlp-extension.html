@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BITRUST DLP Web Activity — Privacy Policy</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 760px;
+      margin: 2em auto;
+      padding: 0 1.5em;
+      line-height: 1.6;
+      color: #222;
+    }
+    h1 { color: #DC3545; border-bottom: 2px solid #DC3545; padding-bottom: .3em; }
+    h2 { color: #333; margin-top: 1.8em; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+    .meta { color: #666; font-size: .9em; }
+  </style>
+</head>
+<body>
+  <h1>BITRUST DLP Web Activity — Privacy Policy</h1>
+  <p class="meta">Last updated: May 23, 2026 · Effective from extension version 0.1.0</p>
+
+  <h2>About this extension</h2>
+  <p>
+    <strong>BITRUST DLP Web Activity</strong> is an enterprise extension deployed by employer
+    administrators as part of the BITRUST Data Loss Prevention (DLP) product. It is not a
+    consumer product. Individuals see this extension only when their organization configures
+    it on their corporate browser.
+  </p>
+
+  <h2>What data does the extension collect?</h2>
+  <p>The extension reports the following for each top-level web navigation:</p>
+  <ul>
+    <li><strong>URL</strong> the user navigates to (top-level frame only — sub-resources such as
+      CSS, JS, images, AJAX calls are <em>not</em> reported)</li>
+    <li><strong>Incognito/private flag</strong> — whether the navigation occurred in a private
+      window</li>
+    <li><strong>Transition type</strong> — how the navigation was triggered (link click, typed,
+      reload, etc.)</li>
+    <li><strong>Timestamp</strong> of the navigation event</li>
+  </ul>
+  <p>
+    The extension does <strong>not</strong> read page content, form input, cookies, passwords,
+    file contents, or any data inside the page. It only observes the URL of the active
+    top-level frame and the incognito flag of the containing tab.
+  </p>
+
+  <h2>How is data transmitted?</h2>
+  <p>
+    Navigation events are sent over Chrome <strong>Native Messaging</strong> to the local
+    BITRUST DLP agent process installed on the same computer. The extension itself does
+    <strong>not</strong> make any external network requests. From the local agent, events are
+    transmitted over mutual TLS (mTLS) to the corporate BITRUST DLP server hosted by the
+    employer or its provider.
+  </p>
+
+  <h2>Who controls the data?</h2>
+  <p>
+    The employer (the organization that deploys this extension on its endpoints) is the
+    <strong>data controller</strong>. BITRUST acts as a <strong>data processor</strong> on
+    behalf of the employer. Questions about the personal data collected from a specific
+    user's browser should be directed to that user's employer or IT/security administrator.
+  </p>
+
+  <h2>Data retention</h2>
+  <p>
+    Retention is configured per employer / tenant on the BITRUST DLP server. Default policy
+    is per the employer's data retention agreement. Users should consult their corporate IT
+    policy.
+  </p>
+
+  <h2>Data sharing</h2>
+  <p>
+    BITRUST <strong>does not</strong> sell, rent, or share collected data with any third
+    party for advertising, profiling, marketing, or analytics purposes. Data flow is:
+  </p>
+  <ol>
+    <li>Extension → Native Messaging → local BITRUST agent (on the same computer)</li>
+    <li>Local agent → mTLS → corporate BITRUST DLP server (controlled by employer)</li>
+    <li>Authorized administrators within the employer's organization access the data via
+      the BITRUST tenant portal</li>
+  </ol>
+  <p>No advertising networks, analytics providers, or third-party data brokers are involved.</p>
+
+  <h2>Permissions justification</h2>
+  <ul>
+    <li><code>webNavigation</code> — to detect top-level navigation events
+      (<code>chrome.webNavigation.onCommitted</code>).</li>
+    <li><code>tabs</code> — to read the <code>incognito</code> flag of the tab where the
+      navigation occurred, so that private browsing can be distinguished from normal
+      browsing.</li>
+    <li><code>nativeMessaging</code> — to communicate with the local BITRUST DLP agent
+      process (<code>com.bitrust.agent</code>).</li>
+    <li><code>host_permissions: &lt;all_urls&gt;</code> — required for
+      <code>webNavigation</code> to fire across every site the user visits, which is the
+      core function of corporate DLP monitoring.</li>
+  </ul>
+  <p>The extension does not execute or load remote code. The bundled
+    <code>service-worker.js</code> is the only logic, and it is the same file Google Chrome
+    Web Store reviewers see.</p>
+
+  <h2>User rights</h2>
+  <p>
+    Individuals with concerns about their personal data should contact their employer's
+    Data Protection Officer or IT security team. For requests involving BITRUST as
+    processor, contact <a href="mailto:privacy@bitrust.vn">privacy@bitrust.vn</a>.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    Changes will be published at this URL with an updated "Last updated" date. Material
+    changes (new categories of data collected, new sharing relationships) will be
+    communicated to administrator customers prior to taking effect.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    BITRUST<br />
+    Email: <a href="mailto:privacy@bitrust.vn">privacy@bitrust.vn</a><br />
+    Website: <a href="https://bitrust.vn">https://bitrust.vn</a>
+  </p>
+</body>
+</html>
